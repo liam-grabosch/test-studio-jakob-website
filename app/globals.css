@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* ---- Libre Franklin (self-hosted, matches the original site) ---- */
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/LibreFranklin-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/LibreFranklin-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/LibreFranklin-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/LibreFranklin-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/LibreFranklin-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand palette extracted verbatim from the Webflow CSS */
+  --brand-black: #0d0e14;
+  --gradient-box-1: #101218;
+  --gradient-box-2: #15181f;
+  --outline-box: #242a36;
+  --white: #ffffff;
+  --secondary-grey: #a3a3a3; /* text-color-secondary-black */
+  --secondary-dark: #535353; /* text-color-secondary-1 */
+  --focus-blue: #4d65ff;
+}
+
+@theme inline {
+  --font-sans: "Libre Franklin", sans-serif;
+  --color-brand-black: var(--brand-black);
+  --color-grad-1: var(--gradient-box-1);
+  --color-grad-2: var(--gradient-box-2);
+  --color-outline-box: var(--outline-box);
+  --color-secondary-grey: var(--secondary-grey);
+  --color-secondary-dark: var(--secondary-dark);
+}
+
+html {
+  font-size: 1rem;
+  scroll-behavior: smooth;
+}
+@media screen and (max-width: 1280px) {
+  html {
+    font-size: calc(-0.10726643598615893rem + 1.3840830449826986vw);
+  }
+}
+@media screen and (max-width: 991px) {
+  html {
+    font-size: 1rem;
+  }
+}
+
+body {
+  background-color: var(--brand-black);
+  color: var(--white);
+  font-family: "Libre Franklin", sans-serif;
+  line-height: 1.5;
+}
+
+/* Keyboard focus ring, matches original */
+*[tabindex]:focus-visible,
+input[type="file"]:focus-visible {
+  outline: 0.125rem solid var(--focus-blue);
+  outline-offset: 0.125rem;
+}
+
+/* Rich-text styling for the legal pages (replaces Webflow .w-richtext). */
+.legal-prose {
+  color: var(--secondary-grey);
+  line-height: 1.7;
+}
+.legal-prose h1,
+.legal-prose h2,
+.legal-prose h3,
+.legal-prose h4,
+.legal-prose h5,
+.legal-prose h6 {
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.legal-prose h2 {
+  font-size: 1.875rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.legal-prose h3 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.legal-prose h4,
+.legal-prose h5,
+.legal-prose h6 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.legal-prose p {
+  margin-bottom: 1rem;
+}
+.legal-prose a {
+  color: #fff;
+  text-decoration: underline;
+}
+.legal-prose ul,
+.legal-prose ol {
+  margin: 1rem 0 1rem 1.25rem;
+  list-style: disc;
+}
+.legal-prose ol {
+  list-style: decimal;
+}
+.legal-prose li {
+  margin-bottom: 0.5rem;
+}
+.legal-prose strong {
+  color: #fff;
+}
+
+/* Scroll-in animation primitives (replaces the GSAP/Webflow IX2 setup).
+   Elements start hidden + shifted, then .is-visible plays them in. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-ani] {
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+      opacity 0.75s cubic-bezier(0.25, 0.1, 0.25, 1),
+      transform 0.75s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  [data-fade] {
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  [data-ani].is-visible,
+  [data-fade].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [data-ani="2"] {
+    transition-delay: 0.15s;
+  }
+  [data-ani="3"] {
+    transition-delay: 0.3s;
+  }
+  [data-fade="2"] {
+    transition-duration: 1.6s;
+    transition-delay: 0.4s;
+  }
+}
